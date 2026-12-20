@@ -16,6 +16,8 @@
 /* varible defined */
 @layer base {
   :root {
+    color-scheme: light;
+
     /* Core */
     --background: 0 0% 100%;
     --foreground: 222 47% 11%;
@@ -66,48 +68,50 @@
   }
 
   .dark {
-    --background: 222 47% 6%;
-    --foreground: 220 14% 96%;
+    color-scheme: dark;
 
-    --card: 222 47% 9%;
-    --card-foreground: 220 14% 96%;
+    --background: 222 32% 8%;
+    --foreground: 210 20% 96%;
 
-    --popover: 222 47% 9%;
-    --popover-foreground: 220 14% 96%;
+    --card: 222 28% 12%;
+    --card-foreground: 210 20% 96%;
 
-    --primary: 191 42% 45%;
+    --popover: 222 28% 14%;
+    --popover-foreground: 210 20% 96%;
+
+    --primary: 191 46% 32%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 222 30% 14%;
-    --secondary-foreground: 220 14% 96%;
+    --secondary: 222 24% 17%;
+    --secondary-foreground: 210 20% 96%;
 
-    --muted: 222 30% 14%;
-    --muted-foreground: 220 9% 60%;
+    --muted: 222 24% 17%;
+    --muted-foreground: 215 16% 68%;
 
     --accent: 0 91% 71%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 62% 30%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 222 30% 18%;
-    --input: 222 30% 18%;
-    --ring: 191 42% 45%;
+    --border: 222 22% 20%;
+    --input: 222 22% 22%;
+    --ring: 191 52% 48%;
 
-    --surface: 222 30% 10%;
-    --surface-foreground: 220 14% 96%;
+    --surface: 222 28% 10%;
+    --surface-foreground: 210 20% 96%;
     --trending: 0 91% 71%;
     --trending-foreground: 0 0% 100%;
     --teal-light: 191 30% 15%;
-    --teal-dark: 191 50% 60%;
+    --teal-dark: 191 55% 62%;
 
-    --sidebar-background: 222 47% 6%;
-    --sidebar-foreground: 220 14% 96%;
-    --sidebar-primary: 191 42% 45%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 222 30% 14%;
-    --sidebar-accent-foreground: 220 14% 96%;
-    --sidebar-border: 222 30% 18%;
+    --sidebar-background: 222 34% 7%;
+    --sidebar-foreground: 210 20% 96%;
+    --sidebar-primary: 191 55% 62%;
+    --sidebar-primary-foreground: 222 32% 8%;
+    --sidebar-accent: 222 24% 16%;
+    --sidebar-accent-foreground: 210 20% 96%;
+    --sidebar-border: 222 22% 18%;
     --sidebar-ring: 0 91% 71%;
   }
 
@@ -140,6 +144,9 @@
   --color-card: hsl(var(--card));
   --color-card-foreground: hsl(var(--card-foreground));
 
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
 
@@ -163,6 +170,8 @@
   --color-surface-foreground: hsl(var(--surface-foreground));
   --color-trending: hsl(var(--trending));
   --color-trending-foreground: hsl(var(--trending-foreground));
+  --color-teal-light: hsl(var(--teal-light));
+  --color-teal-dark: hsl(var(--teal-dark));
 
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
@@ -240,5 +249,11 @@
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .dark .text-primary,
+  .dark .hover\:text-primary:hover,
+  .dark .group:hover .group-hover\:text-primary {
+    color: hsl(var(--teal-dark));
   }
 }

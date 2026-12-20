@@ -153,7 +153,7 @@ const ArticleCard = ({ article, variant = "default" }: ArticleCardProps) => {
             loading="lazy"
           />
         </div>
-        <div className="absolute inset-0 bg-linear-to-t from-foreground/90 via-foreground/30 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/35 to-transparent" />
         <div className="absolute right-4 top-4">
           <ShareButton article={article} />
         </div>
@@ -161,13 +161,13 @@ const ArticleCard = ({ article, variant = "default" }: ArticleCardProps) => {
           <Badge className="mb-3 text-[8px] md:text-sm bg-accent text-accent-foreground hover:bg-accent/90">
             {article.category.name}
           </Badge>
-          <h2 className="mb-2 font-serif text-sm md:text-2xl font-bold leading-tight text-background lg:text-4xl">
+          <h2 className="mb-2 font-serif text-sm md:text-2xl font-bold leading-tight text-white lg:text-4xl">
             {article.title}
           </h2>
-          <p className="mb-4 hidden text-sm text-background/80 md:block md:text-base">
+          <p className="mb-4 hidden text-sm text-white/85 md:block md:text-base">
             {article.summary}
           </p>
-          <div className="flex items-center gap-4 text-xs text-background/60">
+          <div className="flex items-center gap-4 text-xs text-white/70">
             <span className="flex items-center gap-1">
               {article.source.is_verified && (
                 <BadgeCheck className="h-3 w-3 text-accent" />

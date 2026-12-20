@@ -27,7 +27,7 @@ const Footer = () => {
               <img
                 src="/images/logo.png"
                 alt="NewScout"
-                className="h-13 w-auto invert dark:invert-0"
+                className="h-13 w-auto brightness-0 invert"
               />
             </Link>
             <p className="mt-3 text-sm text-primary-foreground/70">

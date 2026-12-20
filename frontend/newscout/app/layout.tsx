@@ -30,7 +30,12 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <ThemeProvider attribute="class" defaultTheme="system">
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
           <div className={`${inter.variable} ${dmSerif.variable} antialiased`}>
             <AppLayout>
               <Suspense fallback={<Loader />}>{children}</Suspense>

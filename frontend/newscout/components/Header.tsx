@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -21,7 +21,14 @@ const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const router = useRouter();
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const isDark = mounted && resolvedTheme === "dark";
   const { topLevelCategories, isLoading: categoriesLoading } = useCategories();
   const navCategories = topLevelCategories.slice(0, 6);
 
@@ -56,16 +63,16 @@ const Header = () => {
             </Link>
             <span className="text-primary-foreground/30">|</span>
             <button
-              onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+              onClick={() => setTheme(isDark ? "light" : "dark")}
               className="flex items-center gap-1 text-xs font-medium text-primary-foreground/70 transition-colors hover:text-primary-foreground"
               aria-label="Toggle theme"
             >
-              {theme === "light" ? (
-                <Moon className="h-3 w-3" />
-              ) : (
+              {isDark ? (
                 <Sun className="h-3 w-3" />
+              ) : (
+                <Moon className="h-3 w-3" />
               )}
-              {theme === "light" ? "Dark" : "Light"}
+              {isDark ? "Light" : "Dark"}
             </button>
             <span className="text-primary-foreground/30">|</span>
             <button className="flex items-center gap-1 text-xs font-medium text-primary-foreground/70 transition-colors hover:text-primary-foreground">
@@ -87,7 +94,7 @@ const Header = () => {
             <img
               src="/images/logo.png"
               alt="NewScout"
-              className="h-10 w-auto md:h-13"
+              className="h-10 w-auto md:h-13 dark:brightness-0 dark:invert"
             />
           </Link>
 
@@ -126,7 +133,7 @@ const Header = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search articles..."
-                className="h-9 w-full min-w-0 flex-1 rounded-md border border-input bg-background px-3 text-sm focus:outline-none focus:ring-2 focus:ring-ring md:flex-none md:w-64"
+                className="h-9 w-full min-w-0 flex-1 rounded-md border border-input bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring md:flex-none md:w-64"
                 autoFocus
               />
               <Button
