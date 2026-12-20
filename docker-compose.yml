@@ -17,7 +17,7 @@ services:
       - app_net
 
   postgres:
-    image: postgres:15
+    image: postgres:18
     container_name: newscout-db
     environment:
       POSTGRES_DB: newscout
@@ -29,7 +29,7 @@ services:
       - app_net
 
   opensearch:
-    image: opensearchproject/opensearch:2.19.0
+    image: opensearchproject/opensearch:3.10.1
     container_name: newscout-opensearch
     environment:
       - discovery.type=single-node

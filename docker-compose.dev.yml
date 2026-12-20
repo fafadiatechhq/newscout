@@ -31,7 +31,7 @@ services:
       - app_net
 
   postgres:
-    image: postgres:15
+    image: postgres:18
     container_name: newscout-db
     environment:
       POSTGRES_DB: newscout
@@ -40,12 +40,12 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - newscout_postgres_data:/var/lib/postgresql/data
+      - newscout_postgres_data:/var/lib/postgresql
     networks:
       - app_net
 
   opensearch:
-    image: opensearchproject/opensearch:2.19.0
+    image: opensearchproject/opensearch:3.10.1
     container_name: newscout-opensearch
     environment:
       - discovery.type=single-node
