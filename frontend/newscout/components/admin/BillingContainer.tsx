@@ -30,8 +30,8 @@ import {
 import { cn } from '@/utils/utils'
 
 const statusColors: Record<string, string> = {
-  paid: 'bg-emerald-500/10 text-emerald-700 border-emerald-200',
-  pending: 'bg-amber-500/10 text-amber-700 border-amber-200',
+  paid: 'bg-emerald-500/10 text-emerald-700 border-emerald-200 dark:text-emerald-400 dark:border-emerald-500/30',
+  pending: 'bg-amber-500/10 text-amber-700 border-amber-200 dark:text-amber-400 dark:border-amber-500/30',
   failed: 'bg-destructive/10 text-destructive border-destructive/20',
 }
 
@@ -69,7 +69,7 @@ const BillingContainer = () => {
                 </h2>
                 <Badge
                   variant="outline"
-                  className="bg-emerald-500/10 text-emerald-700 border-emerald-200"
+                  className="bg-emerald-500/10 text-emerald-700 border-emerald-200 dark:text-emerald-400 dark:border-emerald-500/30"
                 >
                   {plan.status === 'active' ? 'Active' : plan.status}
                 </Badge>
@@ -155,11 +155,11 @@ const BillingContainer = () => {
           <CardHeader>
             <CardTitle className="text-lg">Payment Method</CardTitle>
           </CardHeader>
-          <CardContent className="flex items-center gap-4">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-muted">
+          <CardContent className="flex flex-wrap items-center gap-4">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-muted">
               <CreditCard className="h-5 w-5 text-muted-foreground" />
             </div>
-            <div>
+            <div className="min-w-0">
               <p className="font-medium text-foreground">
                 Visa ending in {paymentMethod.last4}
               </p>
@@ -167,7 +167,7 @@ const BillingContainer = () => {
                 Expires {paymentMethod.exp}
               </p>
             </div>
-            <Button variant="outline" size="sm" className="ml-auto">
+            <Button variant="outline" size="sm" className="ml-auto shrink-0">
               Update
             </Button>
           </CardContent>

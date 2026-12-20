@@ -1,6 +1,8 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { useTheme } from 'next-themes'
 import {
   SidebarProvider,
   SidebarTrigger,
@@ -8,12 +10,21 @@ import {
 } from '@/components/ui/sidebar'
 import AdminSidebar from './AdminSidebar'
 import BackToTop from '@/components/BackToTop'
+import { Button } from '@/components/ui/button'
 import { currentUser, organization } from '@/utils/admin-mock-data'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Moon, Sun } from 'lucide-react'
 import { cn } from '@/utils/utils'
 
 function AdminLayoutContent({ children }: { children: React.ReactNode }) {
   const { open } = useSidebar()
+  const { resolvedTheme, setTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  const isDark = mounted && resolvedTheme === 'dark'
 
   return (
     <div className="flex min-h-screen w-full ">
@@ -37,8 +48,21 @@ function AdminLayoutContent({ children }: { children: React.ReactNode }) {
             Back to site
           </Link>
 
-          <div className="ml-auto flex items-center gap-3">
-            <span className="text-xs text-muted-foreground">
+          <div className="ml-auto flex items-center gap-2 sm:gap-3">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-8 w-8 text-muted-foreground hover:text-foreground"
+              onClick={() => setTheme(isDark ? 'light' : 'dark')}
+              aria-label="Toggle theme"
+            >
+              {isDark ? (
+                <Sun className="h-4 w-4" />
+              ) : (
+                <Moon className="h-4 w-4" />
+              )}
+            </Button>
+            <span className="hidden text-xs text-muted-foreground sm:inline">
               {organization.name}
             </span>
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
@@ -48,7 +72,7 @@ function AdminLayoutContent({ children }: { children: React.ReactNode }) {
         </header>
 
         {/* Page content */}
-        <main className="flex-1 overflow-auto p-6">{children}</main>
+        <main className="flex-1 overflow-auto p-4 sm:p-6">{children}</main>
         <BackToTop />
       </div>
     </div>

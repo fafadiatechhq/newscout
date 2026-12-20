@@ -46,8 +46,8 @@ const roleColors: Record<string, string> = {
 }
 
 const statusColors: Record<string, string> = {
-  active: 'bg-emerald-500/10 text-emerald-700 border-emerald-200',
-  pending: 'bg-amber-500/10 text-amber-700 border-amber-200',
+  active: 'bg-emerald-500/10 text-emerald-700 border-emerald-200 dark:text-emerald-400 dark:border-emerald-500/30',
+  pending: 'bg-amber-500/10 text-amber-700 border-amber-200 dark:text-amber-400 dark:border-amber-500/30',
 }
 
 const TeamContainer = () => {

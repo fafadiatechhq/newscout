@@ -74,10 +74,10 @@ export default function ApiDocs() {
                 desc: 'JSON with pagination.',
               },
             ].map((c) => (
-              <div key={c.title} className="rounded-xl border p-5">
+              <div key={c.title} className="rounded-xl border border-border bg-card p-5">
                 <c.icon className="mb-3 h-6 w-6 text-primary" />
-                <h3 className="font-semibold">{c.title}</h3>
-                <p className="text-sm">{c.desc}</p>
+                <h3 className="font-semibold text-card-foreground">{c.title}</h3>
+                <p className="text-sm text-muted-foreground">{c.desc}</p>
               </div>
             ))}
           </div>
@@ -94,7 +94,7 @@ export default function ApiDocs() {
           <div>
             <h2 className="text-xl font-bold mb-4">Endpoints</h2>
 
-            <div className="w-full overflow-x-auto border rounded-lg">
+            <div className="w-full overflow-x-auto rounded-lg border border-border">
               <table className="w-full text-sm min-w-[600px]">
                 <thead>
                   <tr className="border-b border-border bg-surface text-left">

@@ -88,7 +88,7 @@ const ApiKeysContainer = () => {
   ]
   return (
     <motion.div
-      className="mx-auto md:max-w-5xl space-y-8"
+      className="mx-auto max-w-5xl space-y-8"
       initial="hidden"
       animate="show"
       variants={stagger}
@@ -184,7 +184,7 @@ const ApiKeysContainer = () => {
                       </TableCell>
 
                       <TableCell>
-                        <code className="rounded bg-muted py-0.5 text-xs font-mono">
+                        <code className="rounded bg-muted px-1.5 py-0.5 text-xs font-mono">
                           {apiKey.key_masked}
                         </code>
                       </TableCell>
@@ -217,7 +217,7 @@ const ApiKeysContainer = () => {
                           variant="outline"
                           className={
                             apiKey.status === 'active'
-                              ? 'bg-emerald-500/10 text-emerald-700 border-emerald-200'
+                              ? 'bg-emerald-500/10 text-emerald-700 border-emerald-200 dark:text-emerald-400 dark:border-emerald-500/30'
                               : 'bg-muted text-muted-foreground border-border'
                           }
                         >
@@ -255,7 +255,9 @@ const ApiKeysContainer = () => {
           <Card>
             <CardHeader>
               <CardTitle className="text-lg">
-                Usage — {keys.find((k) => k.id === selectedKey)?.name}
+                {selectedKey
+                  ? `Usage — ${keys.find((k) => k.id === selectedKey)?.name ?? 'Key'}`
+                  : 'Usage Overview'}
               </CardTitle>
               <CardDescription>
                 Requests per day over the last 14 days
@@ -281,6 +283,7 @@ const ApiKeysContainer = () => {
                     <Tooltip
                       contentStyle={{
                         backgroundColor: 'hsl(var(--card))',
+                        color: 'hsl(var(--card-foreground))',
                         border: '1px solid hsl(var(--border))',
                         borderRadius: 'var(--radius)',
                         fontSize: 12,
@@ -288,7 +291,7 @@ const ApiKeysContainer = () => {
                     />
                     <Bar
                       dataKey="calls"
-                      fill="hsl(191, 42%, 28%)"
+                      fill="hsl(var(--ring))"
                       radius={[4, 4, 0, 0]}
                     />
                   </BarChart>

@@ -48,9 +48,9 @@ const HomePageContainer = () => {
     <Layout>
       <BreakingNewsTicker />
       {/* Hero Section */}
-      <section className="bg-primary">
-        <div className="container py-2">
-          <div className="grid gap-6 lg:grid-cols-3">
+      <section className="border-b border-border bg-primary">
+        <div className="container py-6 md:py-8">
+          <div className="grid items-stretch gap-6 lg:grid-cols-3">
             {/* Main hero */}
             <motion.div
               className="lg:col-span-2"
@@ -67,7 +67,7 @@ const HomePageContainer = () => {
 
             {/* Side trending */}
             <motion.div
-              className="flex flex-col rounded-xl bg-background p-5 mb-8"
+              className="flex flex-col rounded-xl border border-border bg-card p-5"
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
@@ -118,7 +118,7 @@ const HomePageContainer = () => {
               <Link href="/trending">
                 <Button
                   variant="ghost"
-                  className=" mt-3 w-full text-sm text-accent hover:text-white cursor-pointer"
+                  className="mt-3 w-full cursor-pointer text-sm text-accent hover:bg-accent/10 hover:text-accent"
                 >
                   View all trending
                   <ArrowRight className="ml-1 h-4 w-4" />
@@ -184,7 +184,7 @@ const HomePageContainer = () => {
             {/* Sidebar */}
             <aside className="space-y-8">
               {/* More stories */}
-              <div className="rounded-xl bg-surface p-5">
+              <div className="rounded-xl border border-border bg-surface p-5">
                 <h3 className="mb-4 font-serif text-lg font-bold text-foreground">
                   More Stories
                 </h3>
@@ -212,13 +212,13 @@ const HomePageContainer = () => {
                   Get personalized news delivered to your inbox. Join 50,000+
                   professionals.
                 </p>
-                <div className="flex gap-2">
+                <div className="flex items-center gap-2">
                   <input
                     type="email"
                     placeholder="Enter your email"
-                    className="h-8 md:h-10 flex-1 rounded-md bg-primary-foreground/10 w-full px-1 md:px-3 py-4  text-xs md:text-sm text-primary-foreground placeholder:text-primary-foreground/50 focus:outline-none focus:ring-2 focus:ring-accent"
+                    className="h-9 md:h-10 w-full flex-1 rounded-md border border-primary-foreground/20 bg-primary-foreground/10 px-3 text-sm text-primary-foreground placeholder:text-primary-foreground/60 focus:outline-none focus:ring-2 focus:ring-accent"
                   />
-                  <Button className="h-8 md:h-10 bg-accent text-accent-foreground  text-xs md:text-sm hover:bg-accent/90 cursor-pointer">
+                  <Button className="h-9 md:h-10 shrink-0 cursor-pointer bg-accent text-sm text-accent-foreground hover:bg-accent/90">
                     Subscribe
                   </Button>
                 </div>
@@ -226,7 +226,7 @@ const HomePageContainer = () => {
 
               {/* Stats */}
               <div className="grid grid-cols-2 gap-4">
-                <div className="rounded-xl border border-border p-4 text-center">
+                <div className="rounded-xl border border-border bg-card p-4 text-center">
                   <Zap className="mx-auto mb-2 h-5 w-5 text-accent" />
                   <p className="font-serif text-xl md:text-2xl font-bold text-foreground">
                     50+
@@ -235,7 +235,7 @@ const HomePageContainer = () => {
                     Verified Sources
                   </p>
                 </div>
-                <div className="rounded-xl border border-border p-4 text-center">
+                <div className="rounded-xl border border-border bg-card p-4 text-center">
                   <Shield className="mx-auto mb-2 h-5 w-5 text-primary" />
                   <p className="font-serif text-xl md:text-2xl font-bold text-foreground">
                     24/7

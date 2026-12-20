@@ -83,7 +83,7 @@ const BookmarksContainer = () => {
   return (
     <Layout>
       {/* Hero */}
-      <section className="bg-primary py-12 text-primary-foreground">
+      <section className="border-b border-border bg-primary py-12 text-primary-foreground">
         <div className="container">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

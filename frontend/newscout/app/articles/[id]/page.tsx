@@ -14,8 +14,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: article
-      ? `${article.title} | NewScout`
-      : "Article Not Found | NewScout",
+      ? `NewScout — ${article.title}`
+      : "NewScout — Article Not Found",
   };
 }
 

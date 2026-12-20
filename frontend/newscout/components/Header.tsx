@@ -59,6 +59,7 @@ const Header = () => {
               href="/bookmarks"
               className="flex items-center gap-1 text-xs font-medium text-primary-foreground/70 transition-colors hover:text-primary-foreground"
             >
+              <Bookmark className="h-3 w-3" />
               Bookmarks
             </Link>
             <span className="text-primary-foreground/30">|</span>
@@ -142,6 +143,7 @@ const Header = () => {
                 size="icon"
                 className="h-9 w-9 shrink-0"
                 onClick={() => setSearchOpen(false)}
+                aria-label="Close search"
               >
                 <X className="h-4 w-4" />
               </Button>
@@ -152,6 +154,7 @@ const Header = () => {
               size="icon"
               className="h-9 w-9"
               onClick={() => setSearchOpen(true)}
+              aria-label="Open search"
             >
               <Search className="h-4 w-4" />
             </Button>
@@ -162,6 +165,7 @@ const Header = () => {
             size="icon"
             className="h-9 w-9 shrink-0 lg:hidden"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
           >
             {mobileMenuOpen ? (
               <X className="h-5 w-5" />

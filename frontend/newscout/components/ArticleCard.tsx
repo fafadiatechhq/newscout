@@ -143,7 +143,7 @@ const ArticleCard = ({ article, variant = "default" }: ArticleCardProps) => {
     return (
       <Link
         href={`/articles/${article.id}`}
-        className="group relative block overflow-hidden rounded-xl mt-4"
+        className="group relative block h-full overflow-hidden rounded-xl"
       >
         <div className="aspect-video overflow-hidden">
           <img
@@ -158,7 +158,7 @@ const ArticleCard = ({ article, variant = "default" }: ArticleCardProps) => {
           <ShareButton article={article} />
         </div>
         <div className="absolute inset-x-0 bottom-0 p-4 md:p-8">
-          <Badge className="mb-3 text-[8px] md:text-sm bg-accent text-accent-foreground hover:bg-accent/90">
+          <Badge className="mb-3 text-[10px] md:text-xs bg-accent text-accent-foreground hover:bg-accent/90">
             {article.category.name}
           </Badge>
           <h2 className="mb-2 font-serif text-sm md:text-2xl font-bold leading-tight text-white lg:text-4xl">

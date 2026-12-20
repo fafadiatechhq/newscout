@@ -143,12 +143,12 @@ const Dashboard = () => {
                     <linearGradient id="colorCalls" x1="0" y1="0" x2="0" y2="1">
                       <stop
                         offset="5%"
-                        stopColor="hsl(191, 42%, 28%)"
-                        stopOpacity={0.3}
+                        stopColor="hsl(var(--ring))"
+                        stopOpacity={0.35}
                       />
                       <stop
                         offset="95%"
-                        stopColor="hsl(191, 42%, 28%)"
+                        stopColor="hsl(var(--ring))"
                         stopOpacity={0}
                       />
                     </linearGradient>
@@ -169,6 +169,7 @@ const Dashboard = () => {
                   <Tooltip
                     contentStyle={{
                       backgroundColor: 'hsl(var(--card))',
+                      color: 'hsl(var(--card-foreground))',
                       border: '1px solid hsl(var(--border))',
                       borderRadius: 'var(--radius)',
                       fontSize: 12,
@@ -177,7 +178,7 @@ const Dashboard = () => {
                   <Area
                     type="monotone"
                     dataKey="calls"
-                    stroke="hsl(191, 42%, 28%)"
+                    stroke="hsl(var(--ring))"
                     strokeWidth={2}
                     fill="url(#colorCalls)"
                   />

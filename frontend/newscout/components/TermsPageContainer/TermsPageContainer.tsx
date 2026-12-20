@@ -170,23 +170,22 @@ const TermsPageContainer = () => {
         </div>
       </section>
       <div className="max-w-[90%] md:max-w-6xl mx-auto my-12 md:px-8">
-        <p className="mt-8 text-muted-foreground text-base mg:text-lg font-medium leading-8">
-          At NewScout.com, accessible from&nbsp;
+        <p className="mt-8 text-base md:text-lg font-medium leading-8 text-muted-foreground">
+          Welcome to NewScout.com, accessible from&nbsp;
           <Link
             href="https://newscout.com"
             className="text-primary underline underline-offset-2 hover:text-primary/80"
           >
             newscout.com
           </Link>
-          , one of our main priorities is the privacy of our visitors. This
-          Privacy Policy document contains types of information that is
-          collected and recorded by NewScout.com and how we use it.
+          . These Terms of Service govern your access to and use of NewScout,
+          including our website, API, and related services.
         </p>
-        <p className="mt-8 text-muted-foreground text-base md:text-lg font-medium leading-8">
-          If you have additional questions or require more information about our
-          Privacy Policy, do not hesitate to contact us through email at&nbsp;
+        <p className="mt-8 text-base md:text-lg font-medium leading-8 text-muted-foreground">
+          If you have additional questions or require more information about
+          these Terms of Service, please contact us by email at&nbsp;
           <Link
-            href="mailto:customercare@NewScout.com"
+            href="mailto:customercare@newscout.com"
             className="text-primary underline underline-offset-2 hover:text-primary/80"
           >
             customercare@NewScout.com

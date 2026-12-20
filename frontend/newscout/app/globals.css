@@ -123,7 +123,7 @@
   body {
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
-    font-family: "Inter", system-ui, sans-serif;
+    font-family: var(--font-inter), "Inter", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -131,7 +131,7 @@
   h2,
   h3,
   h4 {
-    font-family: "DM Serif Display", serif;
+    font-family: var(--font-dm-serif), "DM Serif Display", serif;
   }
 }
 
@@ -172,6 +172,9 @@
   --color-trending-foreground: hsl(var(--trending-foreground));
   --color-teal-light: hsl(var(--teal-light));
   --color-teal-dark: hsl(var(--teal-dark));
+
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-serif: var(--font-dm-serif), "DM Serif Display", serif;
 
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
